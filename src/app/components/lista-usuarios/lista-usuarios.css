@@ -1,0 +1,263 @@
+  /* =========================================
+    Contenedor general
+  ========================================= */
+  .usuarios-container {
+    margin-top: 100px; /* espacio desde el header fijo */
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 500px;
+  }
+
+  /* =========================================
+    Header con flexbox (Título + Buscador)
+  ========================================= */
+  .header-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .header-lista h2 {
+    margin: 0;
+    color: #1e3c72;
+  }
+
+  .header-lista input {
+    width: 250px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+
+  .header-lista input:focus {
+    outline: none;
+    border-color: #1e3c72;
+    box-shadow: 0 0 5px rgba(30,60,114,0.4);
+  }
+
+  /* Responsive Header */
+  @media (max-width: 768px) {
+    .header-lista {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-lista input {
+      width: 100%;
+      max-width: 400px;
+    }
+  }
+
+  /* =========================================
+    Tabla (Wrapper y Tabla)
+  ========================================= */
+  .tabla-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    table-layout: fixed; /* Asegura que las columnas tengan ancho fijo y no se muevan */
+  }
+
+  .tabla-usuarios thead {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: left;
+    position: sticky;
+    top: 0; /* fija en la parte superior del contenedor de la tabla */
+    z-index: 2;
+  }
+
+  /* =========================================
+   Tabla (Wrapper y Tabla)
+========================================= */
+.tabla-usuarios {
+  width: 100%;       /* ya estaba, asegura que ocupe todo el contenedor */
+  max-width: 100%;   /* que no tenga límite de ancho */
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed; /* mantiene columnas fijas */
+}
+
+/* Ajustar los anchos de columnas para que la tabla se vea más "ancha" */
+.tabla-usuarios th:nth-child(1),
+.tabla-usuarios td:nth-child(1) { width: 50px; }   /* ID */
+.tabla-usuarios th:nth-child(2),
+.tabla-usuarios td:nth-child(2) { width: 120px; }  /* Nombre */
+.tabla-usuarios th:nth-child(3),
+.tabla-usuarios td:nth-child(3) { width: 120px; }  /* Apellido */
+.tabla-usuarios th:nth-child(4),
+.tabla-usuarios td:nth-child(4) { width: 180px; }  /* Correo */
+.tabla-usuarios th:nth-child(5),
+.tabla-usuarios td:nth-child(5) { width: 80px; }  /* Teléfono */
+.tabla-usuarios th:nth-child(6),
+.tabla-usuarios td:nth-child(6) { width: 60px; }   /* Prefijo */
+.tabla-usuarios th:nth-child(7),
+.tabla-usuarios td:nth-child(7) { width: 100px; }  /* Rol */
+.tabla-usuarios th:nth-child(8),
+.tabla-usuarios td:nth-child(8) { width: 100px; }  /* Estado */
+.tabla-usuarios th:nth-child(9),
+.tabla-usuarios td:nth-child(9) { width: 80px; }  /* País */
+.tabla-usuarios th:nth-child(10),
+.tabla-usuarios td:nth-child(10) { width: 80px; } /* DNI */
+.tabla-usuarios th:nth-child(11),
+.tabla-usuarios td:nth-child(11) { width: 80px; } /* Fecha Nac */
+.tabla-usuarios th:nth-child(12),
+.tabla-usuarios td:nth-child(12) { width: 130px; } /* Fecha Reg */
+.tabla-usuarios th:nth-child(13),
+.tabla-usuarios td:nth-child(13) { width: 90px; } /* Acciones */
+
+
+
+  .tabla-usuarios thead {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: left;
+    position: sticky;
+    top: 0; /* fija en la parte superior del contenedor de la tabla */
+    z-index: 2;
+  }
+
+  .tabla-usuarios th,
+  .tabla-usuarios td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .tabla-usuarios tbody tr {
+    height: 50px; /* altura fija por fila */
+  }
+
+  /* Filas vacías */
+  .tabla-usuarios tbody tr td[colspan="13"] {
+    padding: 0; /* quitar padding para que no interfiera */
+    background-color: #f9f9f9;
+  }
+
+  .tabla-usuarios tbody tr td[colspan="13"]::before {
+    content: '\00a0'; /* caracter de espacio para que no colapse */
+    display: block;
+    height: 100px; /* altura deseada para filas vacías */
+  }
+
+  /* Filas vacías siempre con altura fija */
+  .tabla-usuarios tbody tr.fila-vacia td {
+    height: 29px; /* ajusta según quieras */
+    background-color: #f9f9f9; /* opcional, para diferenciar */
+  }
+
+  .tabla-usuarios tbody tr:hover td:not([colspan]) {
+    background-color: #f0f4f8;
+  }
+
+  /* Responsive Tabla */
+  @media (max-width: 1024px) {
+    .tabla-usuarios th,
+    .tabla-usuarios td {
+      font-size: 13px;
+      padding: 8px 10px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .tabla-usuarios {
+      display: block;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  }
+
+  /* =========================================
+    Acciones (Botón y menú desplegable)
+  ========================================= */
+  .acciones-menu {
+    position: relative;
+  }
+
+  .acciones-menu button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1e3c72;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .acciones-menu button:hover {
+    background-color: #2a5298;
+  }
+
+  .menu-desplegable {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    list-style: none;
+    margin: 5px 0 0 0;
+    padding: 5px 0;
+    width: 120px;
+    z-index: 100;
+  }
+
+  .menu-desplegable li {
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .menu-desplegable li:hover {
+    background-color: #f0f4f8;
+  }
+
+  /* =========================================
+    Paginación
+  ========================================= */
+  .paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 15px;
+    gap: 10px;
+  }
+
+  .paginacion button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1e3c72;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .paginacion button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+
+  .paginacion button:hover:not(:disabled) {
+    background-color: #2a5298;
+  }
+
+  /* Responsive General */
+  @media (max-width: 480px) {
+    .header-lista input {
+      max-width: 100%;
+    }
+
+    .acciones-menu button {
+      font-size: 12px;
+      padding: 4px 8px;
+    }
+  }

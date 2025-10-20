@@ -1,0 +1,25 @@
+<div class="citas-container">
+  <h2>Bienvenido, {{ ctrl.usuario?.nombre }} 👋</h2>
+  <h3>Mis Citas</h3>
+
+  <div *ngIf="ctrl.citas.length === 0">
+    <p>No tienes citas programadas.</p>
+  </div>
+
+  <table *ngIf="ctrl.citas.length > 0" class="tabla-citas">
+    <tr>
+      <th>Fecha</th>
+      <th>Médico</th>
+      <th>Especialidad</th>
+      <th>Estado</th>
+      <th>Motivo</th>
+    </tr>
+    <tr *ngFor="let cita of ctrl.citas">
+      <td>{{ cita.fecha }}</td>
+      <td>{{ getNombreMedico(cita) }}</td>
+      <td>{{ getEspecialidad(cita) }}</td>
+      <td>{{ cita.estado }}</td>
+      <td>{{ cita.motivo }}</td>
+    </tr>
+  </table>
+</div>

@@ -1,0 +1,33 @@
+<div class="citas-container">
+  <h2 *ngIf="ctrl.usuario">
+    Bienvenido, {{ ctrl.usuario.nombre }} {{ ctrl.usuario.apellido }} 👋
+  </h2>
+  <h3>Mis Citas</h3>
+
+  <div *ngIf="ctrl.cargando">Cargando citas...</div>
+  <div *ngIf="ctrl.error" class="error">{{ ctrl.error }}</div>
+
+  <div *ngIf="!ctrl.cargando && ctrl.citas.length === 0 && !ctrl.error">
+    <p>No tienes citas programadas.</p>
+  </div>
+
+  <table *ngIf="!ctrl.cargando && ctrl.citas.length > 0" class="tabla-citas">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Médico</th>
+        <th>Estado</th>
+        <th>Motivo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cita of ctrl.citas">
+        <td>{{ cita.fecha | date:'short' }}</td>
+        <td>{{ cita.medico.usuario.nombre }} {{ cita.medico.usuario.apellido }}</td>
+        <td>{{ cita.medico.especialidad.nombre }}</td>
+        <td>{{ cita.estado }}</td>
+        <td>{{ cita.motivo }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
